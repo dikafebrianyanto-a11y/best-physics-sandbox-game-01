@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senja Yard — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+
+<header id="topbar">
+  <div class="brand">SENJA YARD <span>physics sandbox</span></div>
+  <label class="challenge-picker">Challenge
+    <select id="challenge-select"></select>
+  </label>
+  <div class="stats"><span id="stars">★ 0</span><span id="parts">Parts: —</span></div>
+  <div class="top-actions">
+    <button id="btn-test" class="hidden">▶ Test bridge [T]</button>
+    <button id="btn-drop-ball" class="hidden">⬇ Drop ball [B]</button>
+    <button id="btn-pause">⏸ Pause</button>
+    <button id="btn-reset">↺ Reset [R]</button>
+    <button id="btn-clear">✕ Clear [C]</button>
+    <button id="btn-demo">⛺ Sandbox</button>
+    <button id="btn-gravity">⇅ Gravity [G]</button>
+    <button id="btn-sound">🔊 Sound</button>
+    <button id="btn-help">? Help [H]</button>
+  </div>
+</header>
+
+<nav id="toolbar" aria-label="Build tools"></nav>
+
+<div id="hud">
+  <div id="tool-hint"></div>
+  <div id="message">Loading Senja Yard…</div>
+  <div id="progress-wrap"><div id="progress"></div></div>
+</div>
+
+<div id="banner" class="hidden"></div>
+
+<div id="help" class="hidden">
+  <div class="help-card">
+    <h2>How to play Senja Yard</h2>
+    <p>Build with beams, ropes, springs, wheels and crates — then knock it
+    all down. Everything is simulated: wood snaps, ropes only pull, springs
+    bounce, motor wheels drive.</p>
+    <table>
+      <tr><td><b>1–0, E</b></td><td>Pick a tool (Grab, Beam, Rope, Spring, Wheel, Motor wheel, Ball, Crate, Bomb, Pin, Eraser)</td></tr>
+      <tr><td><b>Drag</b></td><td>Lay a beam, rope or spring; drag parts with Grab</td></tr>
+      <tr><td><b>Click</b></td><td>Drop a wheel, ball or crate; detonate a bomb; pin a joint</td></tr>
+      <tr><td><b>M</b></td><td>Swap beam material: wood ↔ steel</td></tr>
+      <tr><td><b>T</b></td><td>Test the bridge (Bridge the Gap)</td></tr>
+      <tr><td><b>B</b></td><td>Drop a heavy ball (Topple the Tower)</td></tr>
+      <tr><td><b>Space</b></td><td>Pause / resume</td></tr>
+      <tr><td><b>G</b></td><td>Flip gravity</td></tr>
+      <tr><td><b>R / C</b></td><td>Reset the scene / clear what you built</td></tr>
+    </table>
+    <p>Challenges: <b>Bridge the Gap</b> — span the cliffs so the crate reaches
+    the flag. <b>Topple the Tower</b> — drop 3 balls, knock down 9 crates.
+    <b>Roll Home</b> — guide the ball into the ring. <b>Launch the Crate</b> —
+    throw it over the wall. Fewer parts means more stars.</p>
+    <button id="btn-close-help">Close</button>
+  </div>
+</div>
+
+<script src="src/random.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/materials.js"></script>
+<script src="src/shapes.js"></script>
+<script src="src/scenes.js"></script>
+<script src="src/challenges.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/tools.js"></script>
+<script src="src/input.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

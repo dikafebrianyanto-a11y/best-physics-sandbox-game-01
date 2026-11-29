@@ -1,0 +1,144 @@
+/* style.css — Senja Yard's chrome: top bar, build toolbar, HUD, overlays. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { width: 100%; height: 100%; overflow: hidden; background: #1d1b33; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f5efe4;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* -- top bar ----------------------------------------------------------- */
+#topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 12px;
+  background: rgba(29, 27, 51, 0.92);
+  border-bottom: 1px solid rgba(255, 209, 102, 0.35);
+  z-index: 10;
+}
+
+.brand { font-weight: 800; letter-spacing: 1px; font-size: 17px; color: #ffd166; white-space: nowrap; }
+.brand span { font-weight: 400; font-size: 12px; color: #e8b4a0; letter-spacing: 0.5px; }
+
+.challenge-picker { font-size: 12px; color: #cfc8e8; display: flex; align-items: center; gap: 6px; }
+.challenge-picker select {
+  background: #2b2d5c; color: #f5efe4; border: 1px solid #6b6a9e;
+  border-radius: 6px; padding: 5px 6px; font-size: 13px; max-width: 190px;
+}
+
+.stats { display: flex; gap: 12px; font-size: 13px; font-weight: 600; color: #ffd166; white-space: nowrap; }
+.stats #parts { color: #cfc8e8; font-weight: 400; }
+
+.top-actions { margin-left: auto; display: flex; gap: 6px; flex-wrap: nowrap; }
+.top-actions button, #btn-close-help {
+  background: #3a3766; color: #f5efe4; border: 1px solid #6b6a9e;
+  border-radius: 6px; padding: 6px 9px; font-size: 12px; cursor: pointer;
+}
+.top-actions button:hover { background: #4a4780; }
+#btn-test { background: #2e7d4f; border-color: #4caf7d; font-weight: 700; }
+#btn-test:hover { background: #37925e; }
+
+/* -- build toolbar ------------------------------------------------------ */
+#toolbar {
+  position: fixed;
+  top: 56px; left: 8px;
+  width: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 10;
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 7px 4px 6px;
+  background: rgba(29, 27, 51, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  color: #f5efe4;
+  cursor: pointer;
+  font-family: inherit;
+}
+.tool:hover { background: rgba(58, 55, 102, 0.95); }
+.tool.active { background: #b5651d; border-color: #ffd166; box-shadow: 0 0 0 1px #ffd166; }
+.tool-icon { font-size: 19px; line-height: 1; }
+.tool-name { font-size: 11px; font-weight: 600; }
+.tool-key {
+  font-size: 9px; color: #b9b3d6; border: 1px solid #6b6a9e;
+  border-radius: 3px; padding: 0 4px; margin-top: 2px;
+}
+.tool.material.steel { background: rgba(70, 80, 95, 0.92); }
+
+/* -- HUD ---------------------------------------------------------------- */
+#hud {
+  position: fixed;
+  left: 112px; right: 12px; bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 10;
+  pointer-events: none;
+}
+#tool-hint { font-size: 11px; color: #ffe9c4; text-shadow: 0 1px 2px rgba(0,0,0,0.7); }
+#message {
+  font-size: 14px; font-weight: 600; color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+#progress-wrap {
+  width: 320px; height: 8px; border-radius: 4px;
+  background: rgba(0, 0, 0, 0.45); overflow: hidden;
+}
+#progress { height: 100%; width: 0%; background: #ffd166; transition: width 0.2s; }
+
+/* -- win / lose banner ---------------------------------------------------- */
+#banner {
+  position: fixed;
+  top: 60px; left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 17px; font-weight: 700;
+  z-index: 20;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.5);
+}
+#banner.won { background: #2e7d4f; color: #eafff1; border: 2px solid #ffd166; }
+#banner.lost { background: #7a2e2e; color: #ffe9e9; border: 2px solid #e07856; }
+
+/* -- help overlay -------------------------------------------------------- */
+#help {
+  position: fixed; inset: 0;
+  background: rgba(10, 8, 25, 0.72);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 30;
+}
+.help-card {
+  background: #232144; border: 1px solid #6b6a9e; border-radius: 12px;
+  padding: 22px 26px; max-width: 620px; max-height: 86vh; overflow: auto;
+  font-size: 14px; line-height: 1.5;
+}
+.help-card h2 { color: #ffd166; margin-bottom: 10px; }
+.help-card p { margin: 10px 0; }
+.help-card table { border-collapse: collapse; margin: 8px 0; }
+.help-card td { padding: 4px 10px 4px 0; vertical-align: top; }
+.help-card td:first-child { white-space: nowrap; color: #ffd166; }
+
+.hidden { display: none !important; }
